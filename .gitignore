@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+config/config.yaml
+*.log
+.env
+logs/
+ngrok

@@ -1,0 +1,17 @@
+# Render.com 部署配置
+# 用法：把整个项目推到一个 GitHub 仓库，然后在 Render 创建 Web Service 指向它
+# 或者在 Render Dashboard 直接创建，选 Docker 模式
+
+services:
+  - type: web
+    name: doubao-xiaoai
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DOUBAO_API_KEY
+        sync: false
+      - key: DOUBAO_MODEL
+        value: doubao-lite-2
+      - key: PUBLIC_BASE_URL
+        sync: false

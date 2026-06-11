@@ -1,0 +1,31 @@
+# ============================================================
+# 豆包 × 小米音箱 桥接服务 配置文件
+# ============================================================
+
+server:
+  port: 8080
+  public_base_url: "http://localhost:8080"
+
+doubao:
+  # 火山引擎 API Key（必填）
+  # 获取: https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey
+  api_key: "your-api-key-here"
+
+  # 模型（别名或完整模型名均可）:
+  #   doubao-lite-2  豆包 2.0 Lite（默认，推荐日常用）
+  #   doubao-mini-2  豆包 2.0 Mini（最便宜）
+  #   doubao-pro-2   豆包 2.0 Pro（推理最强）
+  #   deepseek-v3    DeepSeek V3
+  model: "doubao-lite-2"
+  base_url: "https://ark.cn-beijing.volces.com/api/v3"
+  temperature: 0.6
+  max_tokens: 256
+  timeout: 30.0
+
+tts:
+  app_id: ""
+  access_token: ""
+  voice: "doubao_woman"
+
+xiaoai:
+  verify_token: ""

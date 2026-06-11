@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  doubao-xiaoai:
+    build: .
+    container_name: doubao-xiaoai
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DOUBAO_API_KEY=${DOUBAO_API_KEY}
+      - DOUBAO_MODEL=${DOUBAO_MODEL:-doubao-pro}
+      - TTS_APP_ID=${TTS_APP_ID:-}
+      - TTS_ACCESS_TOKEN=${TTS_ACCESS_TOKEN:-}
+      - TTS_VOICE=${TTS_VOICE:-doubao_woman}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:8080}
+      - XIAOAI_VERIFY_TOKEN=${XIAOAI_VERIFY_TOKEN:-}
+    volumes:
+      - ./backend/audio_cache:/app/backend/audio_cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
