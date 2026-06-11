@@ -1,0 +1,26 @@
+name: "豆包音箱桥接"
+version: "1.0.0"
+slug: "doubao_xiaoai"
+description: "将豆包大模型接入小米智能音箱 Pro"
+arch:
+  - armhf
+  - armv7
+  - aarch64
+  - amd64
+  - i386
+startup: application
+boot: auto
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: "Webhook 服务端口"
+options:
+  doubao_api_key: ""
+  doubao_model: "doubao-lite-2"
+schema:
+  doubao_api_key: str
+  doubao_model: str
+map:
+  - type: addon_config
+    read_only: false
+image: "local/doubao-xiaoai"
